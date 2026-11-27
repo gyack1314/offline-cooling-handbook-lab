@@ -1,0 +1,8 @@
+confirmation open_gate: approval once
+procedure stage(site, shift) {
+  await open_gate(site, shift) at gate_permission
+  parallel {
+    branch front { emit open_gate(site) using open_gate at front_dispatch }
+    branch rear { emit open_gate(site) using open_gate at rear_dispatch }
+  }
+}

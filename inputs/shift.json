@@ -1,0 +1,62 @@
+{
+  "site": "plaza",
+  "shift": "afternoon",
+  "events": [
+    {
+      "time": 11,
+      "reading": "temperature",
+      "value": "37.5"
+    },
+    {
+      "time": 12,
+      "value_id": "a4",
+      "site": "plaza",
+      "shift": "afternoon",
+      "action": "open_gate",
+      "issued": 12,
+      "expires": 16
+    },
+    {
+      "time": 12,
+      "value_id": "a5",
+      "site": "market",
+      "shift": "afternoon",
+      "action": "open_gate",
+      "issued": 12,
+      "expires": 18
+    },
+    {
+      "time": 16,
+      "tick": true
+    }
+  ],
+  "pending": {
+    "manual": "day-one.flow",
+    "checkpoint": "handoff",
+    "command_id": "plaza.afternoon.gate.8",
+    "value_id": "a4",
+    "action": "open_gate"
+  },
+  "receipts": [
+    [
+      17,
+      "plaza.afternoon.gate.8",
+      "complete"
+    ],
+    [
+      18,
+      "plaza.afternoon.gate.8",
+      "received"
+    ],
+    [
+      19,
+      "plaza.afternoon.gate.8",
+      "complete"
+    ],
+    [
+      20,
+      "plaza.morning.gate.2",
+      "complete"
+    ]
+  ]
+}
