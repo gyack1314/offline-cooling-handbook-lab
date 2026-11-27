@@ -1,15 +1,12 @@
 reading temperature: decimal
-confirmation open_gate: approval once
-confirmation reroute: approval once
+confirmation alternate_gate: approval once
 procedure stage(site, shift) {
   checkpoint entry
   await temperature(site) else wait
   parallel {
     branch measure { checkpoint measured }
-    branch receive { await open_gate(site, shift) at gate_permission }
+    branch receive { await alternate_gate(site, shift) at gate_permission }
   }
-  if temperature > 35 then emit reroute(site) using reroute at gate_dispatch
+  if temperature > 35 then emit alternate_gate(site) using alternate_gate at gate_dispatch
   await receipt(gate_dispatch) at handoff
-  await reroute(site, shift) at reroute_permission
-  emit reroute(site) using reroute at reroute_dispatch
 }
